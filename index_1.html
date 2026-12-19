@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  DAS HIDAS – release page
+  ------------------------------------------------------------------
+  1. Keep cover.jpg and bg.jpg next to this file.
+  2. Replace each href="TODO-..." with the album link for that service.
+  3. Delete the <li> of any service that isn't live yet.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Hidas – Das Hidas</title>
+<meta name="description" content="Das Hidas – the self-titled debut album. Listen on your service of choice.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://dashidas.github.io/">
+
+<!-- Link previews (WhatsApp, Instagram, Facebook, Discord). Must be absolute URLs. -->
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="Das Hidas – Das Hidas">
+<meta property="og:description" content="The self-titled album. Out 21 December 2026.">
+<meta property="og:url" content="https://dashidas.github.io/">
+<meta property="og:image" content="https://dashidas.github.io/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="cover.jpg">
+<link rel="preload" as="image" href="cover.jpg">
+<link rel="preload" as="image" href="bg.jpg">
+
+<style>
+  :root {
+    --bg: #111111;
+    --ink: #e4e4e2;
+    --dim: #86868a;
+    --line: #2e2e2e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+  }
+  /* Bandcamp background texture, fixed behind the page (pseudo-element because
+     background-attachment: fixed is unreliable on iOS) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--bg) url(bg.jpg) center / cover no-repeat;
+    z-index: -1;
+  }
+  main {
+    width: min(100% - 2rem, 26rem);
+    margin: 0 auto;
+    padding: 2.5rem 0 3rem;
+  }
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #1a1a1a;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  }
+  header { text-align: center; margin: 1.75rem 0 2rem; }
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    margin-right: -0.32em; /* keeps tracked-out text optically centred */
+    text-transform: uppercase;
+  }
+  .meta {
+    margin: 0.6rem 0 0;
+    color: var(--dim);
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 2.5rem 0 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { margin-top: 0.6rem; }
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.5rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--line);
+    background: rgba(10, 10, 10, 0.6);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ico { margin-left: auto; width: 1.25rem; height: 1.25rem; color: var(--dim); flex: none; transition: color 0.15s; }
+  .btn:hover .ico, .btn:focus-visible .ico { color: var(--ink); }
+  .btn:hover, .btn:focus-visible { border-color: var(--ink); background: rgba(228, 228, 226, 0.07); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .btn.primary { border-color: var(--ink); background: var(--ink); color: #111; }
+  .btn.primary .ico, .btn.primary:hover .ico, .btn.primary:focus-visible .ico { color: #111; }
+  .btn.primary:hover, .btn.primary:focus-visible { background: #fff; border-color: #fff; }
+
+  /* Video: a plain link until tapped, then swapped for the player */
+  .video {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #000 center / cover no-repeat;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .play {
+    position: absolute; inset: 0; margin: auto;
+    width: 4.25rem; height: 4.25rem; border-radius: 50%;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid var(--ink);
+    display: grid; place-items: center;
+  }
+  .video .play::after {
+    content: "";
+    border-left: 1.1rem solid var(--ink);
+    border-top: 0.7rem solid transparent;
+    border-bottom: 0.7rem solid transparent;
+    margin-left: 0.3rem;
+  }
+  .caption { margin: 0.7rem 0 0; text-align: center; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; }
+  .caption a { color: var(--dim); text-decoration: none; }
+  .caption a:hover { color: var(--ink); }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    color: var(--dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  footer a { color: inherit; text-decoration: none; margin: 0 0.6rem; }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+</svg>
+<main>
+  <img class="cover" src="cover.jpg" alt="Das Hidas – album cover" width="1200" height="1200">
+
+  <header>
+    <h1>Das Hidas</h1>
+    <p class="meta">Out 21 December 2026</p>
+  </header>
+
+  <!-- ============ LISTEN ============ -->
+  <!-- TODO: paste each album URL. Use the normal share links (open.spotify.com/album/…, music.apple.com/…). -->
+  <ul>
+    <li><a class="btn primary" data-service="bandcamp" href="https://dashidas.bandcamp.com">Bandcamp <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="spotify" href="TODO-spotify-album-url">Spotify <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="apple-music" href="TODO-apple-music-album-url">Apple Music <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="youtube-music" href="TODO-youtube-music-album-url">YouTube Music <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="tidal" href="TODO-tidal-album-url">Tidal <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="deezer" href="TODO-deezer-album-url">Deezer <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="amazon-music" href="TODO-amazon-music-album-url">Amazon Music <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+  </ul>
+
+  <!-- ============ MUSIC VIDEO ============ -->
+  <h2>Ovisilmä music video</h2>
+  <a class="video" data-service="video" data-video="CzNgC9fnQYA"
+     href="https://www.youtube.com/watch?v=CzNgC9fnQYA"
+     style="background-image:url(https://i.ytimg.com/vi/CzNgC9fnQYA/hqdefault.jpg)"
+     aria-label="Play the Ovisilmä music video">
+    <span class="play"></span>
+  </a>
+  <p class="caption"><a href="https://www.youtube.com/watch?v=CzNgC9fnQYA">Watch on YouTube</a></p>
+
+  <footer>
+    <a href="https://www.instagram.com/dashidasdooms/">Instagram</a>
+  </footer>
+</main>
+
+<script>
+  // Play the video in place instead of leaving the page (falls back to the plain link without JS)
+  document.querySelectorAll('.video').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(el.dataset.video) +
+        '?autoplay=1&rel=0" title="Das Hidas – Ovisilmä" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    }, { once: true });
+  });
+
+  // Optional click tracking: fires only if an analytics script is added.
+  // Plausible: add their <script> tag in <head> and this reports "Click" events per service.
+  document.querySelectorAll('[data-service]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (window.plausible) window.plausible('Click', { props: { service: el.dataset.service } });
+    });
+  });
+</script>
+</body>
+</html>
