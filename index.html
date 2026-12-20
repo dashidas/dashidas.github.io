@@ -2,9 +2,11 @@
 <!--
   DAS HIDAS – release page
   ------------------------------------------------------------------
-  1. Keep cover.jpg and bg.jpg next to this file.
-  2. Replace each href="TODO-..." with the album link for that service.
-  3. Delete the <li> of any service that isn't live yet.
+  Files that belong together in the repo root:
+    index.html  fx.js  cover.jpg  bg.jpg
+  Replace each href="TODO-..." with the album link for that service,
+  and delete the <li> of any service that isn't live yet.
+  fx.js animates the background; without it the static bg.jpg shows.
 -->
 <html lang="en">
 <head>
@@ -159,11 +161,26 @@
   footer a { color: inherit; text-decoration: none; margin: 0 0.6rem; }
   footer a:hover { color: var(--ink); }
 
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  /* Animated background (fx.js). It fades in over the static texture. */
+  #fx {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+  .gl-on #fx { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } #fx { display: none; } }
 </style>
 </head>
 
-<body>
+<body data-bg="bg.jpg">
+<canvas id="fx" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
 </svg>
@@ -221,5 +238,6 @@
     });
   });
 </script>
+<script src="fx.js"></script>
 </body>
 </html>
