@@ -118,9 +118,6 @@
   .btn:hover .ico, .btn:focus-visible .ico { color: var(--ink); }
   .btn:hover, .btn:focus-visible { border-color: var(--ink); background: rgba(228, 228, 226, 0.07); }
   .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .btn.primary { border-color: var(--ink); background: var(--ink); color: #111; }
-  .btn.primary .ico, .btn.primary:hover .ico, .btn.primary:focus-visible .ico { color: #111; }
-  .btn.primary:hover, .btn.primary:focus-visible { background: #fff; border-color: #fff; }
 
   /* Video: a plain link until tapped, then swapped for the player */
   .video {
@@ -161,6 +158,65 @@
   footer a { color: inherit; text-decoration: none; margin: 0 0.6rem; }
   footer a:hover { color: var(--ink); }
 
+  /* ---------- Text: breathing, halation, prism and warp ----------
+     Each text swells very slightly while a soft, faintly warm glow blooms
+     around it and red/blue fringes spread at the letter edges, then all of
+     it recedes. Different lengths and offsets keep the texts out of sync. */
+  .breathe { --glow: 1; --prism: 1; }
+  .breathe.dim { --glow: 0.8; --prism: 0.75; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes halo {
+      from {
+        opacity: 0.86;
+        text-shadow:
+          -0.012em 0 0 rgba(255, 70, 60, calc(0.14 * var(--prism))),
+          0.012em 0 0 rgba(60, 170, 255, calc(0.14 * var(--prism))),
+          0 0 0.18em rgba(228, 228, 226, calc(0.10 * var(--glow))),
+          0 0 0.7em rgba(255, 216, 196, calc(0.05 * var(--glow))),
+          0 0 1.8em rgba(255, 196, 168, 0);
+      }
+      to {
+        opacity: 1;
+        text-shadow:
+          -0.04em 0.01em 0.02em rgba(255, 70, 60, calc(0.42 * var(--prism))),
+          0.04em -0.01em 0.02em rgba(60, 170, 255, calc(0.42 * var(--prism))),
+          0 0 0.22em rgba(240, 238, 232, calc(0.75 * var(--glow))),
+          0 0 0.7em rgba(255, 220, 200, calc(0.55 * var(--glow))),
+          0 0 1.8em rgba(255, 196, 168, calc(0.38 * var(--glow)));
+      }
+    }
+    @keyframes swell {
+      from { transform: scale(1); }
+      to { transform: scale(1.014); }
+    }
+    .breathe { animation: halo 6.5s ease-in-out infinite alternate, swell 6.5s ease-in-out infinite alternate; will-change: transform, opacity; }
+    /* .still: glow and prism only, no movement (used on the title) */
+    .breathe.still { animation: halo 6.5s ease-in-out infinite alternate; will-change: opacity; }
+    .meta.breathe { animation-duration: 7.5s; animation-delay: -2s; }
+    h2.breathe { animation-duration: 8s; animation-delay: -5s; }
+    .caption.breathe { animation-duration: 7s; animation-delay: -1s; }
+    footer.breathe { animation-duration: 9s; animation-delay: -4s; }
+
+    /* Warp: a slow wave travels through the letters, each one leaning,
+       stretching and drifting slightly behind the one before it.
+       The letters are wrapped in spans by the script at the end of the page. */
+    @keyframes warp {
+      0%, 100% { transform: translate(0, 0) skewX(0deg) scaleY(1); }
+      25% { transform: translate(calc(var(--amp) * 0.012em), calc(var(--amp) * -0.045em)) skewX(calc(var(--amp) * -4deg)) scaleY(calc(1 + var(--amp) * 0.05)); }
+      50% { transform: translate(0, calc(var(--amp) * 0.01em)) skewX(calc(var(--amp) * 1deg)) scaleY(1); }
+      75% { transform: translate(calc(var(--amp) * -0.012em), calc(var(--amp) * 0.045em)) skewX(calc(var(--amp) * 4deg)) scaleY(calc(1 - var(--amp) * 0.05)); }
+    }
+    .breathe { --amp: 0.45; }
+    .breathe.dim { --amp: 0.5; }
+    .breathe .wd { display: inline-block; white-space: nowrap; }
+    .breathe .lt {
+      display: inline-block;
+      transform-origin: 50% 80%;
+      animation: warp 6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * -0.3s);
+    }
+  }
+
   /* Animated background (fx.js). It fades in over the static texture. */
   #fx {
     position: fixed;
@@ -188,14 +244,14 @@
   <img class="cover" src="cover.jpg" alt="Das Hidas – album cover" width="1200" height="1200">
 
   <header>
-    <h1>Das Hidas</h1>
-    <p class="meta">Out 21 December 2026</p>
+    <h1 class="breathe still">Das Hidas</h1>
+    <p class="meta breathe dim">Out 21 December 2026</p>
   </header>
 
   <!-- ============ LISTEN ============ -->
   <!-- TODO: paste each album URL. Use the normal share links (open.spotify.com/album/…, music.apple.com/…). -->
   <ul>
-    <li><a class="btn primary" data-service="bandcamp" href="https://dashidas.bandcamp.com">Bandcamp <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
+    <li><a class="btn" data-service="bandcamp" href="https://dashidas.bandcamp.com">Bandcamp <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
     <li><a class="btn" data-service="spotify" href="TODO-spotify-album-url">Spotify <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
     <li><a class="btn" data-service="apple-music" href="TODO-apple-music-album-url">Apple Music <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
     <li><a class="btn" data-service="youtube-music" href="TODO-youtube-music-album-url">YouTube Music <svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></a></li>
@@ -205,16 +261,16 @@
   </ul>
 
   <!-- ============ MUSIC VIDEO ============ -->
-  <h2>Ovisilmä music video</h2>
+  <h2 class="breathe dim">Ovisilmä music video</h2>
   <a class="video" data-service="video" data-video="CzNgC9fnQYA"
      href="https://www.youtube.com/watch?v=CzNgC9fnQYA"
      style="background-image:url(https://i.ytimg.com/vi/CzNgC9fnQYA/hqdefault.jpg)"
      aria-label="Play the Ovisilmä music video">
     <span class="play"></span>
   </a>
-  <p class="caption"><a href="https://www.youtube.com/watch?v=CzNgC9fnQYA">Watch on YouTube</a></p>
+  <p class="caption breathe dim"><a href="https://www.youtube.com/watch?v=CzNgC9fnQYA">Watch on YouTube</a></p>
 
-  <footer>
+  <footer class="breathe dim">
     <a href="https://www.instagram.com/dashidasdooms/">Instagram</a>
   </footer>
 </main>
@@ -237,6 +293,39 @@
       if (window.plausible) window.plausible('Click', { props: { service: el.dataset.service } });
     });
   });
+</script>
+<script>
+  // Wrap each letter of the breathing texts in a span so the warp can move them individually
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [].forEach.call(document.querySelectorAll('.breathe:not(.still)'), function (el) {
+      var i = 0;
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+      nodes.forEach(function (node) {
+        var parent = node.parentNode;
+        if (!parent.getAttribute('aria-label')) parent.setAttribute('aria-label', parent.textContent.trim());
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var word = document.createElement('span');
+          word.className = 'wd';
+          word.setAttribute('aria-hidden', 'true');
+          part.split('').forEach(function (ch) {
+            var s = document.createElement('span');
+            s.className = 'lt';
+            s.style.setProperty('--i', i++);
+            s.textContent = ch;
+            word.appendChild(s);
+          });
+          frag.appendChild(word);
+        });
+        parent.replaceChild(frag, node);
+      });
+    });
+  })();
 </script>
 <script src="fx.js"></script>
 </body>
